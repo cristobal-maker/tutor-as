@@ -18,6 +18,11 @@ Cada actividad DEBE tener:
 Responde SIEMPRE en formato JSON estructurado según el esquema proporcionado.`;
 
 export async function generateActivity(topic: string, category: Category): Promise<Activity> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error("Falta la clave GEMINI_API_KEY. Por favor, configúrala en tu entorno o archivo .env.");
+  }
+
   try {
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",

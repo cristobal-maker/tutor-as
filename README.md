@@ -1,20 +1,44 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Tutoría Pro - Aplicación de Orientación Educativa
 
-# Run and deploy your AI Studio app
+Esta aplicación está diseñada para asistir a docentes y orientadores de la ESO (12-16 años) en la creación de dinámicas y talleres personalizados mediante IA.
 
-This contains everything you need to run your app locally.
+## Requisitos Previos
 
-View your app in AI Studio: https://ai.studio/apps/365fee1c-97ea-487f-8091-c7ac17ce2da2
+- [Node.js](https://nodejs.org/) (Versión 18 o superior)
+- Una clave de API de Google Gemini (puedes obtenerla gratis en [Google AI Studio](https://aistudio.google.com/))
 
-## Run Locally
+## Instalación y Uso Local
 
-**Prerequisites:**  Node.js
+Sigue estos pasos para ejecutar la aplicación en tu propio ordenador:
 
+1. **Descomprime el archivo ZIP** en una carpeta.
+2. **Instala las dependencias**:
+   Abre una terminal en la carpeta del proyecto y ejecuta:
+   ```bash
+   npm install
+   ```
+3. **Configura tu clave de API**:
+   Crea un archivo llamado `.env` en la raíz del proyecto y añade tu clave:
+   ```env
+   GEMINI_API_KEY="TU_CLAVE_AQUI"
+   ```
+4. **Inicia la aplicación en modo desarrollo**:
+   ```bash
+   npm run dev
+   ```
+   La aplicación se abrirá en `http://localhost:3000`.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Construcción para Producción
+
+Si deseas generar los archivos listos para subir a un servidor web:
+
+```bash
+npm run build
+```
+Los archivos se generarán en la carpeta `dist/`.
+
+## Funcionalidades
+- Generación de actividades personalizadas por categoría (IA).
+- Guardado local de sesiones en el navegador.
+- Exportación rápida (copiar al portapapeles).
+- Diseño 100% responsive y minimalista.
